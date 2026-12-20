@@ -1,0 +1,11 @@
+namespace core;
+
+import std;
+
+fn cms_h1(k: i64) -> i64 {
+    return (k * 7 + 3) % 16;
+}
+
+fn cms_h2(k: i64) -> i64 {
+    return (k * 13 + 5) % 16;
+}
