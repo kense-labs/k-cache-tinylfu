@@ -1,6 +1,6 @@
 # k-cache-tinylfu
 
-K0686 · 准入频率估计 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0686 · 准入频率估计 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 W-TinyLFU 准入过滤器，基于 2 行 Count-Min Sketch 估计候选键与受害键频次，仅当候选频次严格更高时准入。
 
@@ -11,7 +11,7 @@ W-TinyLFU 准入过滤器，基于 2 行 Count-Min Sketch 估计候选键与受�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import cache_tinylfu;`：
 
 ```sh
-k add kense-labs/k-cache-tinylfu --version "^0.1.0"
+k add kense-labs/k-cache-tinylfu --version "^0.1.1"
 k lock
 k audit
 ```
