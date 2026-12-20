@@ -1,7 +1,7 @@
 namespace cache_tinylfu;
 
 import std;
-import .internal.core;
+import .internal.cache_tinylfu_core;
 
 struct TinyLfu {
     row1: i64[16] = [0; 16],
@@ -23,16 +23,16 @@ fn tinylfu_diagnostic(rc: i64) -> const u8[:] {
 
 fn record_access(tf: TinyLfu&, key: i64) -> bool {
     if key <= 0 { return false; }
-    let i1 = core::cms_h1(key);
-    let i2 = core::cms_h2(key);
+    let i1 = cache_tinylfu_core::cms_h1(key);
+    let i2 = cache_tinylfu_core::cms_h2(key);
     if tf.row1[i1] < 15 { tf.row1[i1] += 1; }
     if tf.row2[i2] < 15 { tf.row2[i2] += 1; }
     return true;
 }
 
 fn estimate(tf: TinyLfu&, key: i64) -> i64 {
-    let a = tf.row1[core::cms_h1(key)];
-    let b = tf.row2[core::cms_h2(key)];
+    let a = tf.row1[cache_tinylfu_core::cms_h1(key)];
+    let b = tf.row2[cache_tinylfu_core::cms_h2(key)];
     return if a < b { a } else { b };
 }
 

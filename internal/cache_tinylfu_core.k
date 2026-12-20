@@ -1,4 +1,4 @@
-namespace core;
+namespace cache_tinylfu_core;
 
 import std;
 
