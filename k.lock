@@ -1,3 +1,3 @@
 KLOCK	1
-project	cache_tinylfu	.	0.1.2	b7cd8a39b465239bae6a04a8e0cb179a21fd2c1f4baeb4516935cba8094486c9
-checksum	5fd39d154b0ea935a00f0715e425988c6e727186c9ecd5f503ce8d199e0ca1ab
+project	cache_tinylfu	.	0.1.3	ff5b64cd4da19d0ca71cebee9bf308ddd703e2d48c99bdb701bcb60c05c22d97
+checksum	79346c368eeb4efe4cbbf0c19539585819d0fe145dffc82a6d2e2abf929c9468

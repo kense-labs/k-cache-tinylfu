@@ -16,12 +16,12 @@ struct AdmitDecision {
     victim_freq: i64  = 0,
 }
 
-fn tinylfu_diagnostic(rc: i64) -> const u8[:] {
+inline fn tinylfu_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid candidate or victim key";
 }
 
-fn record_access(tf: TinyLfu&, key: i64) -> bool {
+inline fn record_access(tf: TinyLfu&, key: i64) -> bool {
     if key <= 0 { return false; }
     let i1 = cache_tinylfu_core::cms_h1(key);
     let i2 = cache_tinylfu_core::cms_h2(key);
@@ -30,13 +30,13 @@ fn record_access(tf: TinyLfu&, key: i64) -> bool {
     return true;
 }
 
-fn estimate(tf: TinyLfu&, key: i64) -> i64 {
+inline fn estimate(tf: TinyLfu&, key: i64) -> i64 {
     let a = tf.row1[cache_tinylfu_core::cms_h1(key)];
     let b = tf.row2[cache_tinylfu_core::cms_h2(key)];
     return if a < b { a } else { b };
 }
 
-fn admit_key(tf: TinyLfu&, candidate: i64, victim: i64) -> AdmitDecision {
+inline fn admit_key(tf: TinyLfu&, candidate: i64, victim: i64) -> AdmitDecision {
     if candidate <= 0 || victim <= 0 {
         return AdmitDecision { ok: false, rc: 1, admitted: false, cand_freq: 0, victim_freq: 0 };
     }
